@@ -9,6 +9,7 @@ import {UserStateService} from '@core/user-state.service';
 import {map, mergeMap, Observable, switchMap, toArray} from 'rxjs';
 import {IWeatherState} from '@core/model';
 import {LocalStorageService} from '@core/localStorage.service';
+import {UnitStateService} from '@core/unit-state.service';
 import {Router} from '@angular/router';
 
 @Component({
@@ -21,9 +22,11 @@ export class DashboardContainerComponent implements OnInit {
   weatherStateService = inject(WeatherStateService);
   userStateService = inject(UserStateService);
   lsService = inject(LocalStorageService);
+  unitStateService = inject(UnitStateService);
   router = inject(Router);
   state$!: Observable<IWeatherState[]>;
   bhState$ = this.lsService.state;
+  unit$ = this.unitStateService.unit$;
 
   ngOnInit() {
     this.state$ = this.userStateService.getUserState().pipe(
