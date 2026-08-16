@@ -9,6 +9,7 @@ import {
   IUser,
   IWeatherResponse,
   IWeatherState,
+  TemperatureUnit,
   WeatherCodeToIconMap,
 } from '@core/model';
 import {FaIconLibrary} from '@fortawesome/angular-fontawesome';
@@ -30,6 +31,9 @@ export class CardComponent {
 
   @Input()
   showMap = true;
+
+  @Input()
+  unit: TemperatureUnit = 'C';
 
   @Output()
   saveUserClick = new EventEmitter<IWeatherState>();
@@ -53,11 +57,18 @@ export class CardComponent {
   }
 
   get lowestTemp(): number {
-    return Math.min(...this.weather.hourly.temperature_2m);
+    return this.convertTemp(Math.min(...this.weather.hourly.temperature_2m));
   }
 
   get highestTemp(): number {
-    return Math.max(...this.weather.hourly.temperature_2m);
+    return this.convertTemp(Math.max(...this.weather.hourly.temperature_2m));
+  }
+
+  private convertTemp(celsius: number): number {
+    if (this.unit === 'F') {
+      return Math.round((celsius * 5) / 9 + 32);
+    }
+    return Math.round(celsius);
   }
 
   get iconClass() {
