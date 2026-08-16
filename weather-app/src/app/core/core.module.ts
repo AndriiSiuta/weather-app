@@ -8,6 +8,7 @@ import { WeatherStateService } from '@core/weather-state.service';
 import { ICoreConfig } from '@core/model';
 import { GeolocationService } from '@core/geolocation.service';
 import { LocalStorageService } from '@core/localStorage.service';
+import { UnitStateService } from '@core/unit-state.service';
 
 @NgModule({
 	imports: [HttpClientModule]
@@ -27,6 +28,7 @@ export class CoreModule {
 					useValue: config.weatherApiUrl
 				},
         LocalStorageService,
+				UnitStateService,
 				GeolocationService,
 				UserApiService,
 				UserStateService,

@@ -33,5 +33,17 @@
       ></fa-icon>
       Saved List
     </app-button>
+
+    <app-button
+      class="header__links-item header__links-item--unit"
+      (click)="toggleUnit()"
+    >
+      <fa-icon
+        slot="icon"
+        [size]="'xs'"
+        [icon]="['fas', 'temperature-half']"
+      ></fa-icon>
+      &deg;{{ unit$ | async }}
+    </app-button>
   </div>
 </header>

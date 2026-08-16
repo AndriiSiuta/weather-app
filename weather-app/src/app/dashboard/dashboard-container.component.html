@@ -7,6 +7,7 @@
         <app-card
           class="dashboard-container__list-item"
           [showMap]="false"
+          [unit]="(unit$ | async) ?? 'C'"
           [lsState]="bhState$ | filterObs: stateItem | async"
           (showLocationClick)="handleLocation($event)"
           (saveUserClick)="handleSave($event)"

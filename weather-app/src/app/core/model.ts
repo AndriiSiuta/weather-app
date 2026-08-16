@@ -104,6 +104,10 @@ export interface WeatherParams {
   longitude: number;
 }
 
+export type TemperatureUnit = 'C' | 'F';
+
+export const UNIT_LS_KEY = 'unit';
+
 export interface IWeatherResponse {
   latitude: number;
   longitude: number;

@@ -8,6 +8,7 @@
           class="saved-list-container__list-item"
           (showLocationClick)="handleLocation($event)"
           (removeUserClick)="handleRemove($event)"
+          [unit]="(unit$ | async) ?? 'C'"
           [lsState]="stateItem"
           [weatherState]="stateItem"
         >

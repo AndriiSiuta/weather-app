@@ -1,5 +1,6 @@
 import {ChangeDetectionStrategy, Component, inject} from '@angular/core';
 import {LocalStorageService} from '@core/localStorage.service';
+import {UnitStateService} from '@core/unit-state.service';
 import {map} from 'rxjs';
 import {IWeatherState} from '@core/model';
 import {Router} from '@angular/router';
@@ -12,7 +13,9 @@ import {Router} from '@angular/router';
 })
 export class SavedListContainerComponent {
   lsService = inject(LocalStorageService);
+  unitStateService = inject(UnitStateService);
   router = inject(Router);
+  unit$ = this.unitStateService.unit$;
   state$ = this.lsService.state.pipe(
     map((v) => {
       return Object.values(v);

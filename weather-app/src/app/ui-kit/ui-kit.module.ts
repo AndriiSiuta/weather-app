@@ -2,7 +2,7 @@ import {NgModule} from '@angular/core';
 import {HeaderComponent} from './header/header.component';
 import {RouterLink, RouterLinkActive} from '@angular/router';
 import {CardComponent} from '@ui-kit/card/card.component';
-import {JsonPipe, NgForOf, NgIf, NgSwitch, NgSwitchCase} from '@angular/common';
+import {AsyncPipe, JsonPipe, NgForOf, NgIf, NgSwitch, NgSwitchCase} from '@angular/common';
 import {FontAwesomeModule} from '@fortawesome/angular-fontawesome';
 import { ButtonComponent } from './button/button.component';
 
@@ -13,6 +13,7 @@ import { ButtonComponent } from './button/button.component';
     NgIf,
     NgForOf,
     JsonPipe,
+    AsyncPipe,
     FontAwesomeModule,
     NgSwitch,
     NgSwitchCase,
