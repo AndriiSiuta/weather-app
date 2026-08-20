@@ -18,12 +18,10 @@ export class LocalStorageService {
    */
   saveItem(val: IWeatherState) {
     const lsState = this.getItems();
-    // mutation but it's okay
-    val.saved = true;
-    lsState[val.user.login.uuid] = val;
+    const saved = {...val, saved: true};
+    lsState[saved.user.login.uuid] = saved;
     const newState = Object.assign({}, lsState);
-    this.localStorage.setItem(LS_KEY, JSON.stringify(newState));
-    this.state$.next(newState);
+    this.persist(newState);
   }
 
   /**
@@ -37,19 +35,31 @@ export class LocalStorageService {
     const lsState = this.getItems();
     delete lsState[val.user.login.uuid];
     const newState = Object.assign({}, lsState);
-    this.localStorage.setItem(LS_KEY, JSON.stringify(newState));
-    this.state$.next(newState);
+    this.persist(newState);
   }
 
   /**
-   * Get item from local storage
+   * Get item from local storage.
+   * Corrupted or missing payloads resolve to an empty state instead of throwing.
    * @param key
    */
   getItems(key: string = LS_KEY) {
-    return JSON.parse(this.localStorage.getItem(key) || '{}');
+    try {
+      return JSON.parse(this.localStorage.getItem(key) || '{}');
+    } catch {
+      return {};
+    }
   }
 
   get state() {
     return this.state$.asObservable();
+  }
+
+  private persist(newState: Record<string, IWeatherState>): void {
+    try {
+      this.localStorage.setItem(LS_KEY, JSON.stringify(newState));
+    } finally {
+      this.state$.next(newState as unknown as IWeatherState);
+    }
   }
 }
