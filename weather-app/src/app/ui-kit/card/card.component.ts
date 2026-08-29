@@ -48,23 +48,32 @@ export class CardComponent {
     return this.weatherState.user;
   }
 
-  get weather(): IWeatherResponse {
+  get weather(): IWeatherResponse | null {
     return this.weatherState.weather;
   }
 
-  get lowestTemp(): number {
-    return Math.min(...this.weather.hourly.temperature_2m);
+  get hasWeather(): boolean {
+    return this.weatherState.weather !== null;
   }
 
-  get highestTemp(): number {
-    return Math.max(...this.weather.hourly.temperature_2m);
+  get lowestTemp(): number | null {
+    const weather = this.weatherState.weather;
+    return weather ? Math.min(...weather.hourly.temperature_2m) : null;
+  }
+
+  get highestTemp(): number | null {
+    const weather = this.weatherState.weather;
+    return weather ? Math.max(...weather.hourly.temperature_2m) : null;
   }
 
   get iconClass() {
+    const weather = this.weatherState.weather;
+    if (!weather) {
+      return 'cloud';
+    }
+
     return (
-      WeatherCodeToIconMap.get(
-        this.weatherState.weather.current_weather.weathercode,
-      ) || 'sun'
+      WeatherCodeToIconMap.get(weather.current_weather.weathercode) || 'sun'
     );
   }
 

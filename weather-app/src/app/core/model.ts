@@ -104,6 +104,25 @@ export interface WeatherParams {
   longitude: number;
 }
 
+/**
+ * How many weather lookups may be in flight at once. The dashboard resolves
+ * one per user, and `randomuser.me` hands back 20 of them.
+ */
+export const WEATHER_FANOUT_CONCURRENCY = 4;
+
+/** A single lookup is abandoned after this long. */
+export const WEATHER_LOOKUP_TIMEOUT_MS = 8_000;
+
+export type WeatherLookupFailure = 'timeout' | 'network';
+
+/**
+ * The outcome of one weather lookup. A failed lookup is a value, not a thrown
+ * error, so one bad coordinate pair cannot collapse the whole dashboard.
+ */
+export type WeatherLookup =
+  | {status: 'ok'; weather: IWeatherResponse}
+  | {status: 'failed'; reason: WeatherLookupFailure};
+
 export interface IWeatherResponse {
   latitude: number;
   longitude: number;
@@ -138,7 +157,8 @@ export interface IHourly {
 
 export interface IWeatherState {
   user: IUser;
-  weather: IWeatherResponse;
+  /** `null` when the lookup for this user failed. */
+  weather: IWeatherResponse | null;
   saved: boolean;
 }
 
