@@ -20,6 +20,10 @@ export class SavedListContainerComponent {
   );
 
   handleLocation(state: IWeatherState) {
+    if (!state.weather) {
+      return;
+    }
+
     this.router.navigate(['map-layer'], {
       queryParams: {
         lat: state.weather.latitude,

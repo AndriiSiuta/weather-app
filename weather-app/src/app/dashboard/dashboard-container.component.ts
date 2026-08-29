@@ -6,8 +6,8 @@ import {
 } from '@angular/core';
 import {WeatherStateService} from '@core/weather-state.service';
 import {UserStateService} from '@core/user-state.service';
-import {map, mergeMap, Observable, switchMap, toArray} from 'rxjs';
-import {IWeatherState} from '@core/model';
+import {from, map, mergeMap, Observable, switchMap, toArray} from 'rxjs';
+import {IWeatherState, WEATHER_FANOUT_CONCURRENCY} from '@core/model';
 import {LocalStorageService} from '@core/localStorage.service';
 import {Router} from '@angular/router';
 
@@ -27,28 +27,32 @@ export class DashboardContainerComponent implements OnInit {
 
   ngOnInit() {
     this.state$ = this.userStateService.getUserState().pipe(
-      switchMap((users) => {
-        return users.map((user) => {
-          return this.weatherStateService
+      switchMap((users) => from(users)),
+      mergeMap(
+        (user) =>
+          this.weatherStateService
             .getWeatherState({
               longitude: +user.location.coordinates.longitude,
               latitude: +user.location.coordinates.latitude,
             })
             .pipe(
-              map((weather) => ({
+              map((lookup) => ({
                 user: user,
-                weather: weather,
+                weather: lookup.status === 'ok' ? lookup.weather : null,
                 saved: false,
               })),
-            );
-        });
-      }),
-      mergeMap((w) => w),
+            ),
+        WEATHER_FANOUT_CONCURRENCY,
+      ),
       toArray(),
     );
   }
 
   handleLocation(state: IWeatherState) {
+    if (!state.weather) {
+      return;
+    }
+
     this.router.navigate(['map-layer'], {
       queryParams: {
         lat: state.weather.latitude,

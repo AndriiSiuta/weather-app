@@ -118,7 +118,10 @@
     </div>
   </div>
 
-  <div class="card__weather">
+  <div
+    class="card__weather"
+    *ngIf="hasWeather; else weatherUnavailableTpl"
+  >
     <div class="card__weather-title">
       <fa-icon
         [size]="'xl'"
@@ -156,6 +159,18 @@
     </div>
   </div>
 
+  <ng-template #weatherUnavailableTpl>
+    <div class="card__weather card__weather--unavailable">
+      <div class="card__weather-title">
+        <fa-icon
+          [size]="'xl'"
+          [icon]="['fas', 'cloud']"
+        ></fa-icon>
+        <div class="card__weather-title-text">Weather unavailable</div>
+      </div>
+    </div>
+  </ng-template>
+
   <div class="card__actions">
     <ng-container *ngIf="!saved">
       <app-button (click)="saveUser()">
@@ -179,13 +194,15 @@
       </app-button>
     </ng-container>
 
-    <app-button (click)="showLocation()">
-      <fa-icon
-        slot="icon"
-        [size]="'xs'"
-        [icon]="['fas', 'map-pin']"
-      ></fa-icon>
-      Show Location on Map
-    </app-button>
+    <ng-container *ngIf="hasWeather">
+      <app-button (click)="showLocation()">
+        <fa-icon
+          slot="icon"
+          [size]="'xs'"
+          [icon]="['fas', 'map-pin']"
+        ></fa-icon>
+        Show Location on Map
+      </app-button>
+    </ng-container>
   </div>
 </div>
